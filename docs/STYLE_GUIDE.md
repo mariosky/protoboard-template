@@ -65,7 +65,7 @@ Distingue siempre entre **definiciones formales** y **guía al lector**:
 4. **`hints.md` con 3 pistas progresivas (`## Pista 1`, `## Pista 2`, `## Pista 3`)** que orienten sin regalar la solución completa en la primera pista.
 
 ### Quiz (`type: quiz`, `activity.yml`)
-- 4 preguntas que combinen `simpleChoice` (opción única), `choiceInteraction` (opción múltiple) y `textEntryInteraction` (respuesta corta exacta), con `satisfied_at_least: 3`.
+- 4 o más preguntas que combinen `simpleChoice` (opción única), `choiceInteraction` (opción múltiple) y `textEntryInteraction` (respuesta corta exacta), con `satisfied_at_least: 3`.
 - Cada pregunta debe incluir `hints` útiles y `answer_text` que explique *por qué* esa es la respuesta correcta.
 
 ---
