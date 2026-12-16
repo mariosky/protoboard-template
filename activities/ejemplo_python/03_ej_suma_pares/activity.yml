@@ -1,0 +1,23 @@
+schema_version: 1
+uri: /program/ejemplo-py-suma-pares
+type: prog
+title: "Ejercicio de ejemplo: Suma de pares en Python"
+description: Ejemplo mínimo de ejercicio evaluado en Python siguiendo el contrato del sandbox de Protoboard.
+lang: python
+locale: es-MX
+level: principiante
+estimated_minutes: 10
+tags:
+  - python
+  - listas
+  - funciones
+concepts:
+  - funciones-puras
+  - listas
+version: "1.0"
+status: active
+author:
+  name: Autor de Ejemplo
+  role: author
+license: "CC BY-SA 4.0"
+license_url: "https://creativecommons.org/licenses/by-sa/4.0/"

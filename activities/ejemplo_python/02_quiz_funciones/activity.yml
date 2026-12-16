@@ -1,0 +1,46 @@
+schema_version: 1
+uri: /quiz/ejemplo-py-funciones-quiz
+type: quiz
+title: "Quiz de ejemplo: Funciones en Python"
+description: Ejemplo mínimo de quiz con preguntas de opción única y respuesta corta.
+lang: python
+locale: es-MX
+level: principiante
+estimated_minutes: 3
+tags:
+  - python
+  - funciones
+concepts:
+  - funciones-puras
+version: "1.0"
+status: active
+author:
+  name: Autor de Ejemplo
+  role: author
+license: "CC BY-SA 4.0"
+license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
+satisfied_at_least: 2
+questions:
+  - id: 1
+    question: "¿Qué caracteriza a una función pura?"
+    interaction: simpleChoice
+    type: radio
+    options:
+      - "Devuelve siempre el mismo resultado para las mismas entradas y no tiene efectos secundarios."
+      - "Siempre imprime su resultado con print()."
+      - "Modifica variables globales en cada llamada."
+    answer: [1, 0, 0]
+    hints:
+      - "Piensa en predictibilidad y ausencia de mutaciones externas."
+    answer_text:
+      - "Una función pura depende solo de sus argumentos y no altera estado externo."
+
+  - id: 2
+    question: "¿Qué palabra clave de Python se usa para devolver un valor desde una función?"
+    interaction: textEntryInteraction
+    type: str
+    answer: return
+    hints:
+      - "Palabra reservada de 6 letras en inglés."
+    answer_text:
+      - return

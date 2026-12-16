@@ -1,0 +1,5 @@
+schema_version: 1
+name: "Protoboard Content Template"
+collections:
+  - activities/ejemplo_python
+routes_dir: routes

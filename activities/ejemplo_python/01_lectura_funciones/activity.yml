@@ -1,0 +1,23 @@
+schema_version: 1
+uri: /activity/ejemplo-py-funciones-intro
+type: text
+title: "Funciones puras en Python (ejemplo)"
+description: Ejemplo mínimo de lectura siguiendo Protoboard Content Spec v1 y la Guía de Estilo es-MX.
+lang: python
+locale: es-MX
+level: principiante
+estimated_minutes: 5
+tags:
+  - python
+  - funciones
+concepts:
+  - funciones-puras
+learning_objectives:
+  - Distinguir una función pura de una función con efectos secundarios.
+version: "1.0"
+status: active
+author:
+  name: Autor de Ejemplo
+  role: author
+license: "CC BY-SA 4.0"
+license_url: "https://creativecommons.org/licenses/by-sa/4.0/"

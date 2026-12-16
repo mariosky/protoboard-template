@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://protoboard.dev/schemas/route.v1.schema.json",
+  "title": "Protoboard Learning Route (route.yml v1)",
+  "type": "object",
+  "required": ["slug", "title", "modules"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "uri": {
+      "type": "string",
+      "pattern": "^/activity/[0-9a-zA-Z_/-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200
+    },
+    "description": {
+      "type": ["string", "null"],
+      "maxLength": 2000
+    },
+    "level": {
+      "type": ["string", "null"],
+      "enum": ["principiante", "intermedio", "avanzado", null]
+    },
+    "lang": {
+      "type": ["string", "null"]
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "published"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "image": {
+      "type": ["string", "null"],
+      "pattern": "^(https://|\\./).+"
+    },
+    "image_alt": {
+      "type": ["string", "null"]
+    },
+    "author": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "role": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "license": { "type": ["string", "null"] },
+    "license_url": { "type": ["string", "null"] },
+    "source": { "type": ["string", "null"] },
+    "source_url": { "type": ["string", "null"] },
+    "ai_generation": { "type": ["object", "null"] },
+    "rollup_rule": { "type": "string" },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/module" }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "required": ["mode", "conditions", "then"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["all", "any"] },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["scope", "field", "operator", "value"],
+            "properties": {
+              "scope": { "type": "string", "enum": ["activity", "user"] },
+              "uri": { "type": "string" },
+              "field": { "type": "string" },
+              "operator": {
+                "type": "string",
+                "enum": ["==", "!=", ">", ">=", "<", "<=", "in", "not_in"]
+              },
+              "value": {}
+            }
+          }
+        },
+        "then": {
+          "type": "string",
+          "enum": ["enabled", "disabled", "skip", "stopForwardTraversal", "hiddenFromChoice"]
+        },
+        "else": {
+          "type": "string",
+          "enum": ["", "enabled", "disabled", "skip", "stopForwardTraversal", "hiddenFromChoice"]
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["uri"],
+      "properties": {
+        "id": { "type": "string" },
+        "uri": {
+          "type": "string",
+          "pattern": "^/(activity|video|quiz|program|prog)/[0-9a-zA-Z_/-]+$"
+        },
+        "name": { "type": "string" },
+        "attempt_limit": { "type": "integer", "minimum": 1 },
+        "choice_exit": { "type": "boolean" },
+        "is_visible": { "type": "boolean" },
+        "available_from": { "type": ["string", "null"] },
+        "available_until": { "type": ["string", "null"] },
+        "rollup_rule": { "type": "string" },
+        "rollup_progress": { "type": "boolean" },
+        "rules": {
+          "oneOf": [
+            { "type": "string" },
+            { "$ref": "#/$defs/rule" }
+          ]
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "minLength": 1 },
+        "uri": { "type": "string" },
+        "choice_exit": { "type": "boolean" },
+        "is_visible": { "type": "boolean" },
+        "attempt_limit": { "type": "integer", "minimum": 1 },
+        "rollup_rule": { "type": "string" },
+        "rollup_progress": { "type": "boolean" },
+        "rules": {
+          "oneOf": [
+            { "type": "string" },
+            { "$ref": "#/$defs/rule" }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/item" }
+        },
+        "modules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/module" }
+        }
+      }
+    }
+  }
+}

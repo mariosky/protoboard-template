@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://protoboard.dev/schemas/activity.v1.schema.json",
+  "title": "Protoboard Activity Metadata (activity.yml v1)",
+  "type": "object",
+  "required": ["type", "title"],
+  "anyOf": [
+    { "required": ["uri"] },
+    { "required": ["_id"] }
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "uri": {
+      "type": "string",
+      "pattern": "^/(activity|video|quiz|program|prog)/[0-9a-zA-Z_/-]+$"
+    },
+    "_id": {
+      "type": "string",
+      "pattern": "^/(activity|video|quiz|program|prog)/[0-9a-zA-Z_/-]+$"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["text", "activity", "video", "quiz", "prog", "program"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200
+    },
+    "description": {
+      "type": ["string", "null"],
+      "maxLength": 2000
+    },
+    "lang": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9_+#.-]+$"
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "level": {
+      "type": ["string", "null"],
+      "enum": ["principiante", "intermedio", "avanzado", null]
+    },
+    "estimated_minutes": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 600
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "draft", "deprecated"]
+    },
+    "superseded_by": {
+      "type": ["string", "null"]
+    },
+    "concepts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "learning_objectives": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 3 }
+    },
+    "exercise_kind": {
+      "type": ["string", "null"],
+      "enum": ["concept", "practice", null]
+    },
+    "image": {
+      "type": ["string", "null"],
+      "pattern": "^(https://|\\./).+"
+    },
+    "image_alt": {
+      "type": ["string", "null"]
+    },
+    "author": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "role": { "type": "string" },
+            "url": { "type": ["string", "null"] }
+          }
+        }
+      ]
+    },
+    "contributors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "role"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "provider": { "type": ["string", "null"] },
+          "model": { "type": ["string", "null"] },
+          "version": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "license": {
+      "type": ["string", "null"]
+    },
+    "license_url": {
+      "type": ["string", "null"]
+    },
+    "source": {
+      "type": ["string", "null"]
+    },
+    "source_url": {
+      "type": ["string", "null"]
+    },
+    "adaptation": {
+      "type": ["object", "null"],
+      "properties": {
+        "adapted_from": { "type": ["string", "null"] },
+        "adapted_by": { "type": ["string", "null"] },
+        "track": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "ai_generation": {
+      "type": ["object", "null"],
+      "properties": {
+        "used": { "type": "boolean" },
+        "mode": {
+          "type": "string",
+          "enum": ["generated", "draft-assisted", "translated", "reviewed"]
+        },
+        "generated_parts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "human_reviewed": { "type": "boolean" },
+        "reviewed_by": { "type": ["string", "null"] },
+        "review_date": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "prompt_summary": { "type": ["string", "null"] },
+        "source_material": {
+          "type": ["array", "null"],
+          "items": { "type": "string" }
+        },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "youtube_id": { "type": ["string", "null"] },
+    "url": { "type": ["string", "null"] },
+    "start_seconds": { "type": ["integer", "null"], "minimum": 0 },
+    "end_seconds": { "type": ["integer", "null"], "minimum": 0 },
+    "startSeconds": { "type": ["integer", "null"], "minimum": 0 },
+    "endSeconds": { "type": ["integer", "null"], "minimum": 0 },
+    "duration": { "type": ["string", "integer", "null"] },
+    "satisfied_at_least": { "type": ["integer", "null"], "minimum": 1 },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "interaction", "answer"],
+        "properties": {
+          "id": { "type": ["integer", "string"] },
+          "question": { "type": "string", "minLength": 1 },
+          "interaction": {
+            "type": "string",
+            "enum": ["simpleChoice", "choiceInteraction", "textEntryInteraction"]
+          },
+          "type": {
+            "type": "string",
+            "enum": ["radio", "multi", "str"]
+          },
+          "options": {
+            "type": ["array", "null"],
+            "items": { "type": "string" }
+          },
+          "answer": {},
+          "hints": {
+            "type": ["array", "null"],
+            "items": { "type": "string" }
+          },
+          "answer_text": {
+            "type": ["array", "null"],
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

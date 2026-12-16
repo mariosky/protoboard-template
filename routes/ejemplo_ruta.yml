@@ -1,0 +1,50 @@
+schema_version: 1
+slug: ejemplo-python-funciones
+title: "Ruta de ejemplo: Funciones en Python"
+description: "Ruta mínima de demostración (lectura, quiz y ejercicio evaluado) para probar el flujo Content-as-Code de Protoboard."
+level: principiante
+lang: python
+locale: es-MX
+status: draft
+tags:
+  - python
+  - funciones
+author:
+  name: Autor de Ejemplo
+  role: author
+license: "CC BY-SA 4.0"
+license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
+
+rollup_rule: "completed IF All completed"
+modules:
+  - id: mod-1-ejemplo
+    name: "Módulo 1: Fundamentos y práctica"
+    rollup_rule: "completed IF All completed"
+    items:
+      - uri: /activity/ejemplo-py-funciones-intro
+        name: "Lectura: Funciones puras"
+      - uri: /quiz/ejemplo-py-funciones-quiz
+        name: "Quiz: Funciones en Python"
+        attempt_limit: 3
+        rules:
+          mode: all
+          conditions:
+            - scope: activity
+              uri: /activity/ejemplo-py-funciones-intro
+              field: progress_status
+              operator: "=="
+              value: completed
+          then: enabled
+          else: disabled
+      - uri: /program/ejemplo-py-suma-pares
+        name: "Ejercicio: Suma de pares"
+        rules:
+          mode: all
+          conditions:
+            - scope: activity
+              uri: /quiz/ejemplo-py-funciones-quiz
+              field: progress_status
+              operator: "=="
+              value: completed
+          then: enabled
+          else: disabled
